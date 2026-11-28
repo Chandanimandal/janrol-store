@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Janrol Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#F4F5F7] text-slate-800 antialiased">
+  <div id="store-header-mount"></div>
+
+  <main class="max-w-[1240px] mx-auto px-4 py-4 pb-10">
+    <!-- Breadcrumb -->
+    <nav id="prod-breadcrumb" class="text-xs text-slate-500 flex items-center gap-1.5 mb-3">
+      <a href="index.html" class="hover:text-[#FF6B00]">Home</a>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span id="bc-cat">Men</span>
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
+      <span id="bc-name" class="text-slate-800 font-medium">Sports Shoes</span>
+    </nav>
+
+    <!-- Top Product Showcase -->
+    <section class="bg-white rounded-xl border border-slate-100 p-4 sm:p-6 shadow-2xs grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Gallery -->
+      <div class="lg:col-span-6 flex flex-col-reverse sm:flex-row gap-3">
+        <div id="prod-thumbs" class="flex sm:flex-col gap-2.5 shrink-0">
+          <button onclick="setMainImg('Image/prod-af1-main.jpg', this)" class="thumb-btn w-16 h-16 rounded-lg border-2 border-[#FF6B00] bg-slate-50 p-1 overflow-hidden"><img src="Image/prod-af1-thumb1.jpg" class="w-full h-full object-contain"></button>
+          <button onclick="setMainImg('Image/prod-af1-thumb2.jpg', this)" class="thumb-btn w-16 h-16 rounded-lg border border-slate-200 bg-slate-50 p-1 overflow-hidden"><img src="Image/prod-af1-thumb2.jpg" class="w-full h-full object-contain"></button>
+          <button onclick="setMainImg('Image/prod-af1-thumb3.jpg', this)" class="thumb-btn w-16 h-16 rounded-lg border border-slate-200 bg-slate-50 p-1 overflow-hidden"><img src="Image/prod-af1-thumb3.jpg" class="w-full h-full object-contain"></button>
+          <button onclick="setMainImg('Image/prod-af1-thumb4.jpg', this)" class="thumb-btn w-16 h-16 rounded-lg border border-slate-200 bg-slate-50 p-1 overflow-hidden"><img src="Image/prod-af1-thumb4.jpg" class="w-full h-full object-contain"></button>
+        </div>
+        <div class="flex-1 bg-[#F8F9FA] rounded-xl relative flex items-center justify-center p-4 min-h-[300px] sm:min-h-[380px]">
+          <span id="prod-badge" class="absolute top-3 left-3 bg-[#FF6B00] text-white text-xs font-bold px-2.5 py-1 rounded-md">-35%</span>
+          <img id="prod-main-img" src="Image/prod-af1-main.jpg" alt="Product" class="max-h-80 w-auto object-contain" />
+        </div>
+      </div>
+
+      <!-- Right Info -->
+      <div class="lg:col-span-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-3">
+            <h1 id="prod-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Nike Air Force 1 Men's Sports Shoes</h1>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="wishlist-btn" type="button" class="w-9 h-9 rounded-full border border-slate-200 hover:border-red-400 text-slate-500 hover:text-red-500 flex items-center justify-center transition"><i class="fa-regular fa-heart"></i></button>
+              <button type="button" onclick="navigator.clipboard?.writeText(location.href); JanrolStore.showToast('Product link copied!');" class="w-9 h-9 rounded-full border border-slate-200 text-slate-500 hover:text-[#FF6B00] flex items-center justify-center transition"><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mt-2 text-xs">
+            <div class="flex text-amber-400 gap-0.5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+            <span id="prod-rating" class="font-bold text-slate-700">4.5</span>
+            <span id="prod-reviews" class="text-blue-600 font-medium">(12,450 reviews)</span>
+          </div>
+
+          <div class="flex items-baseline gap-3 mt-4">
+            <span id="prod-price" class="text-3xl font-extrabold text-[#FF6B00]">Rs. 2,999</span>
+            <span id="prod-old-price" class="text-base text-slate-400 line-through">Rs. 4,599</span>
+            <span id="prod-off" class="bg-[#FF6B00] text-white text-xs font-bold px-2 py-0.5 rounded">35% OFF</span>
+          </div>
+
+          <p class="mt-2 text-xs font-semibold text-emerald-600 flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> In Stock</p>
+
+          <ul class="mt-4 space-y-2 text-xs text-slate-600 border-t border-b border-slate-100 py-3.5">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-truck text-slate-500 w-4"></i>Free Delivery on Orders Above Rs. 2000</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-money-bill-wave text-slate-500 w-4"></i>Cash on Delivery Available</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-rotate-left text-slate-500 w-4"></i>Easy Returns within 7 Days</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-shield-check fa-circle-check text-slate-500 w-4"></i>100% Original Product</li>
+          </ul>
+
+          <!-- Quantity -->
+          <div class="flex items-center gap-4 mt-4">
+            <span class="text-xs font-bold text-slate-700">Quantity:</span>
+            <div class="inline-flex items-center border border-slate-200 rounded-lg overflow-hidden">
+              <button type="button" onclick="changeQty(-1)" class="w-8 h-8 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold">−</button>
+              <span id="qty-val" class="w-10 text-center text-sm font-bold">1</span>
+              <button type="button" onclick="changeQty(1)" class="w-8 h-8 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="grid grid-cols-2 gap-3 mt-5">
+          <button id="add-to-cart-btn" type="button" class="bg-[#FF8A00] hover:bg-[#FF6B00] text-white font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          </button>
+          <button id="buy-now-btn" type="button" class="bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-bolt"></i> Buy Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid Strip Banner -->
+    <section class="mt-4 rounded-xl overflow-hidden bg-gradient-to-r from-[#FF8A00] via-[#FF6B00] to-[#F59E0B] text-white px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Step Up Your Style</h2>
+        <p class="text-xs text-white/90 font-medium">Comfort &bull; Performance &bull; Fashion</p>
+      </div>
+      <img src="Image/banner-af1-pair.jpg" alt="Step Up Your Style" class="h-16 sm:h-20 w-auto object-contain rounded-lg" />
+    </section>
+
+    <!-- Product Details Tabs + Why Shop Card -->
+    <section class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-3 bg-white rounded-xl border border-slate-100 p-2 space-y-1 h-fit">
+        <button onclick="switchProdTab('details', this)" class="prod-tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-bold text-[#FF6B00] bg-orange-50 border-l-4 border-[#FF6B00]">Product Details</button>
+        <button onclick="switchProdTab('reviews', this)" class="prod-tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Ratings &amp; Reviews</button>
+        <button onclick="switchProdTab('qa', this)" class="prod-tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Q&amp;A</button>
+        <button onclick="switchProdTab('shipping', this)" class="prod-tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Shipping &amp; Returns</button>
+      </div>
+
+      <div id="prod-tab-content" class="lg:col-span-6 bg-white rounded-xl border border-slate-100 p-5">
+        <h3 class="text-sm font-bold text-slate-900 mb-2">Product Details</h3>
+        <p class="text-xs text-slate-600 leading-relaxed mb-3">Designed for everyday comfort and timeless style. Crafted with durable materials, precision stitching, and versatile appeal for both casual and active wear.</p>
+        <ul class="space-y-2 text-xs font-medium text-slate-700">
+          <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FF6B00] text-white flex items-center justify-center text-[9px]"><i class="fa-solid fa-check"></i></span>Premium Quality Material</li>
+          <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FF6B00] text-white flex items-center justify-center text-[9px]"><i class="fa-solid fa-check"></i></span>Comfortable Cushioning &amp; Fit</li>
+          <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FF6B00] text-white flex items-center justify-center text-[9px]"><i class="fa-solid fa-check"></i></span>Stylish &amp; Trendy Design</li>
+          <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FF6B00] text-white flex items-center justify-center text-[9px]"><i class="fa-solid fa-check"></i></span>Suitable for All Occasions</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 bg-white rounded-xl border border-slate-100 p-4 space-y-3 h-fit">
+        <h3 class="text-xs font-bold text-slate-900">Why Shop with Janrol Store?</h3>
+        <div class="flex items-center gap-3"><i class="fa-solid fa-truck-fast text-[#FF6B00] text-lg w-6"></i><div><p class="text-xs font-bold">Free Delivery</p><p class="text-[10px] text-slate-500">On Orders Above Rs. 2000</p></div></div>
+        <div class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-[#FF6B00] text-lg w-6"></i><div><p class="text-xs font-bold">100% Original</p><p class="text-[10px] text-slate-500">Genuine Products</p></div></div>
+        <div class="flex items-center gap-3"><i class="fa-solid fa-headset text-[#FF6B00] text-lg w-6"></i><div><p class="text-xs font-bold">24/7 Support</p><p class="text-[10px] text-slate-500">Always Here</p></div></div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="mt-4 bg-white rounded-xl border border-slate-100 p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm font-bold text-slate-900">Customer Reviews (12,450)</h3>
+        <a href="account.html#reviews" class="text-xs font-semibold text-[#FF6B00] hover:underline">See All Reviews →</a>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-2 text-center">
+          <p class="text-3xl font-extrabold text-slate-900">4.5</p>
+          <div class="flex justify-center text-amber-400 text-xs my-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+          <p class="text-[10px] text-slate-500">Based on 12,450 reviews</p>
+        </div>
+        <div class="lg:col-span-4 space-y-1.5 text-[11px] text-slate-600">
+          <div class="flex items-center gap-2"><span class="w-10">5 Star</span><div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#FF6B00] h-full w-[70%]"></div></div><span class="w-7 text-right">70%</span></div>
+          <div class="flex items-center gap-2"><span class="w-10">4 Star</span><div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#FF6B00] h-full w-[15%]"></div></div><span class="w-7 text-right">15%</span></div>
+          <div class="flex items-center gap-2"><span class="w-10">3 Star</span><div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#FF6B00] h-full w-[7%]"></div></div><span class="w-7 text-right">7%</span></div>
+          <div class="flex items-center gap-2"><span class="w-10">2 Star</span><div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#FF6B00] h-full w-[5%]"></div></div><span class="w-7 text-right">5%</span></div>
+          <div class="flex items-center gap-2"><span class="w-10">1 Star</span><div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#FF6B00] h-full w-[3%]"></div></div><span class="w-7 text-right">3%</span></div>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="border border-slate-100 rounded-xl p-3 flex gap-3 bg-slate-50/50">
+            <img src="Image/avatar-ramesh.jpg" alt="Ramesh Thapa" class="w-10 h-10 rounded-full object-cover shrink-0">
+            <div>
+              <div class="text-amber-400 text-[10px] mb-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="text-xs text-slate-700 font-medium">Amazing shoes! Very comfortable and stylish.</p>
+              <p class="text-[11px] text-slate-400 mt-1">- Ramesh Thapa</p>
+            </div>
+          </div>
+          <div class="border border-slate-100 rounded-xl p-3 flex gap-3 bg-slate-50/50">
+            <img src="Image/avatar-sana.jpg" alt="Sana Karki" class="w-10 h-10 rounded-full object-cover shrink-0">
+            <div>
+              <div class="text-amber-400 text-[10px] mb-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="text-xs text-slate-700 font-medium">Good quality and fast delivery.</p>
+              <p class="text-[11px] text-slate-400 mt-1">- Sana Karki &bull; 3 days ago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- You Might Also Like -->
+    <section class="mt-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold text-slate-900">You Might Also Like</h2>
+        <a href="sale.html" class="text-xs font-semibold text-[#FF6B00] hover:underline">View All →</a>
+      </div>
+      <div id="related-shoes-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+    </section>
+  </main>
+
+  <div id="store-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    JanrolLayout.renderHeader("men", "Search for products...");
+    JanrolLayout.renderFooter();
+
+    const params = new URLSearchParams(location.search);
+    const prodId = params.get("id") || "nike-af1-men";
+    const prod = JANROL_DATA.allProductsMap[prodId] || JANROL_DATA.allProductsMap["nike-af1-men"];
+    let qty = 1;
+
+    document.getElementById("bc-cat").textContent = prod.category || "Men";
+    document.getElementById("bc-name").textContent = prod.name;
+    document.getElementById("prod-title").textContent = prod.name;
+    document.getElementById("prod-price").textContent = "Rs. " + prod.price.toLocaleString("en-IN");
+    document.getElementById("prod-old-price").textContent = "Rs. " + (prod.oldPrice || prod.price + 1000).toLocaleString("en-IN");
+    document.getElementById("prod-off").textContent = (prod.discount || 35) + "% OFF";
+    document.getElementById("prod-badge").textContent = "-" + (prod.discount || 35) + "%";
+    document.getElementById("prod-rating").textContent = prod.rating || 4.5;
+    document.getElementById("prod-reviews").textContent = `(${prod.reviews || "12,450"} reviews)`;
+
+    if (prod.id !== "nike-af1-men") {
+      document.getElementById("prod-main-img").src = prod.image;
+      document.getElementById("prod-thumbs").innerHTML = `
+        <button onclick="setMainImg('${prod.image}', this)" class="thumb-btn w-16 h-16 rounded-lg border-2 border-[#FF6B00] bg-slate-50 p-1"><img src="${prod.image}" class="w-full h-full object-contain"></button>`;
+    }
+
+    function setMainImg(src, btn) {
+      document.getElementById("prod-main-img").src = src;
+      document.querySelectorAll(".thumb-btn").forEach(b => b.className = "thumb-btn w-16 h-16 rounded-lg border border-slate-200 bg-slate-50 p-1 overflow-hidden");
+      if (btn) btn.className = "thumb-btn w-16 h-16 rounded-lg border-2 border-[#FF6B00] bg-slate-50 p-1 overflow-hidden";
+    }
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById("qty-val").textContent = qty;
+    }
+
+    document.getElementById("add-to-cart-btn").addEventListener("click", () => {
+      JanrolStore.addToCart(prod.id, qty, "Standard");
+    });
+    document.getElementById("buy-now-btn").addEventListener("click", () => {
+      JanrolStore.addToCart(prod.id, qty, "Standard");
+      location.href = "cart.html";
+    });
+    document.getElementById("wishlist-btn").addEventListener("click", function () {
+      const added = JanrolStore.toggleWishlist(prod.id);
+      this.innerHTML = added ? '<i class="fa-solid fa-heart text-red-500"></i>' : '<i class="fa-regular fa-heart"></i>';
+    });
+
+    function switchProdTab(tab, btn) {
+      document.querySelectorAll(".prod-tab-btn").forEach(b => {
+        b.className = "prod-tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50";
+      });
+      btn.className = "prod-tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-bold text-[#FF6B00] bg-orange-50 border-l-4 border-[#FF6B00]";
+      const box = document.getElementById("prod-tab-content");
+      if (tab === "details") {
+        box.innerHTML = `<h3 class="text-sm font-bold text-slate-900 mb-2">Product Details</h3><p class="text-xs text-slate-600 leading-relaxed mb-3">Designed for everyday comfort and timeless style. Crafted with durable materials, precision stitching, and versatile appeal.</p><ul class="space-y-2 text-xs font-medium text-slate-700"><li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#FF6B00]"></i>Premium Quality Material</li><li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#FF6B00]"></i>Comfortable Cushioning & Fit</li><li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#FF6B00]"></i>100% Authentic Janrol Store Guarantee</li></ul>`;
+      } else if (tab === "reviews") {
+        box.innerHTML = `<h3 class="text-sm font-bold text-slate-900 mb-2">Verified Buyer Feedback</h3><p class="text-xs text-slate-600">Rated 4.5 out of 5 stars across 12,450 verified customer orders across Nepal.</p>`;
+      } else if (tab === "qa") {
+        box.innerHTML = `<h3 class="text-sm font-bold text-slate-900 mb-2">Questions & Answers</h3><p class="text-xs text-slate-700 font-semibold">Q: Is Cash on Delivery available outside Kathmandu?</p><p class="text-xs text-slate-500 mt-1">A: Yes! COD is available across all major cities in Nepal.</p>`;
+      } else {
+        box.innerHTML = `<h3 class="text-sm font-bold text-slate-900 mb-2">Shipping & Returns</h3><p class="text-xs text-slate-600">Free delivery on orders above Rs. 2,000. Hassle-free 7-day return policy if unused and in original packaging.</p>`;
+      }
+    }
+
+    document.getElementById("related-shoes-grid").innerHTML = JANROL_DATA.relatedShoes.map(p => JanrolStore.renderProductCard(p, { topBadge: true })).join("");
+  </script>
+</body>
+</html>

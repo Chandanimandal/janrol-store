@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — Janrol Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#F4F5F7] text-slate-800 antialiased">
+  <div id="store-header-mount"></div>
+
+  <main class="max-w-[1240px] mx-auto px-4 py-5 pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-5 items-start">
+
+      <!-- Left Customer Sidebar -->
+      <aside class="bg-white rounded-2xl border border-slate-100 shadow-2xs p-4 space-y-4">
+        <div class="text-center pb-3 border-b border-slate-100">
+          <img src="Image/avatar-roshan.jpg" alt="Roshan Sardar" class="w-20 h-20 rounded-full object-cover mx-auto ring-4 ring-orange-50 shadow-sm" />
+          <h2 class="text-sm font-extrabold text-slate-900 mt-2.5">Roshan Sardar</h2>
+          <p class="text-[11px] font-semibold text-emerald-600 flex items-center justify-center gap-1 mt-0.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online</p>
+        </div>
+
+        <nav class="space-y-1 text-xs font-semibold" id="acc-sidebar-nav">
+          <button onclick="switchAccTab('dashboard')" data-tab="dashboard" class="acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-orange-50 transition"><i class="fa-solid fa-house w-4"></i>Dashboard</button>
+          <button onclick="switchAccTab('orders')" data-tab="orders" class="acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FF6B00] text-white transition"><i class="fa-solid fa-box w-4"></i>My Orders</button>
+          <button onclick="switchAccTab('wishlist')" data-tab="wishlist" class="acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-orange-50 transition"><i class="fa-regular fa-heart w-4"></i>My Wishlist</button>
+          <button onclick="switchAccTab('reviews')" data-tab="reviews" class="acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-orange-50 transition"><i class="fa-regular fa-star w-4"></i>My Reviews</button>
+          <button onclick="switchAccTab('addresses')" data-tab="addresses" class="acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-orange-50 transition"><i class="fa-solid fa-location-dot w-4"></i>My Addresses</button>
+          <button onclick="switchAccTab('payments')" data-tab="payments" class="acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-orange-50 transition"><i class="fa-regular fa-credit-card w-4"></i>Payment Methods</button>
+          <button onclick="switchAccTab('settings')" data-tab="settings" class="acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-orange-50 transition"><i class="fa-solid fa-gear w-4"></i>Account Settings</button>
+          <button onclick="switchAccTab('help')" data-tab="help" class="acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-orange-50 transition"><i class="fa-solid fa-headset w-4"></i>Help &amp; Support</button>
+          <button onclick="openLogoutModal()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-red-50 hover:text-red-600 transition"><i class="fa-solid fa-right-from-bracket w-4"></i>Logout</button>
+        </nav>
+
+        <a href="sale.html" class="block rounded-xl overflow-hidden shadow-xs">
+          <img src="Image/sidebar-bags-orange.jpg" alt="Shop Deals" class="w-full h-24 object-cover" />
+        </a>
+      </aside>
+
+      <!-- Right Dynamic Account Content -->
+      <section id="acc-main-panel" class="space-y-4 min-w-0"></section>
+    </div>
+  </main>
+
+  <!-- Logout Modal matching 9.49.01 PM (2).jpeg -->
+  <div id="logout-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-7 text-center shadow-2xl relative">
+      <button onclick="closeLogoutModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="w-16 h-16 rounded-full bg-orange-100 text-[#FF6B00] flex items-center justify-center mx-auto text-2xl mb-4">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Are you sure you want to logout?</h3>
+      <p class="text-xs text-slate-500 mt-1.5">You will be signed out from your account and need to login again.</p>
+      <div class="grid grid-cols-2 gap-3 mt-6">
+        <button type="button" onclick="closeLogoutModal()" class="border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">Cancel</button>
+        <button type="button" onclick="confirmLogout()" class="bg-[#FF6B00] hover:bg-[#EA580C] text-white font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-2 transition"><i class="fa-solid fa-right-from-bracket text-xs"></i>Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="store-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    // Ensure logged in as Roshan Sardar for the customer dashboard view
+    if (!JanrolStore.getUser()) {
+      JanrolStore.loginUser({ name: "Roshan Sardar", email: "roshan@gmail.com", role: "customer" });
+    }
+    JanrolLayout.renderHeader("home", "Search for products...");
+    JanrolLayout.renderFooter();
+
+    let addresses = [
+      { id: 1, name: "Roshan Sardar", phone: "+977-9812345678", addr: "Katiya, Dhanusha\nNepal", img: "Image/house-1.jpg", isDefault: true },
+      { id: 2, name: "Roshan Sardar", phone: "+977-9807654321", addr: "Janakpur, Dhanusha\nNepal", img: "Image/house-2.jpg", isDefault: false }
+    ];
+
+    let paymentMethods = [
+      { id: 1, label: "Visa Card", detail: "**** 4242", badge: "VISA", badgeColor: "text-[#1A1F71] font-black", isDefault: true },
+      { id: 2, label: "Mastercard", detail: "**** 5678", badge: "MC", badgeColor: "text-red-600 font-black", isDefault: false },
+      { id: 3, label: "eSewa", detail: "9841******", badge: "e", badgeColor: "text-emerald-600 font-black", isDefault: false }
+    ];
+
+    let orderFilter = "All";
+    let ordersState = JSON.parse(JSON.stringify(JANROL_DATA.customerOrders));
+
+    function openLogoutModal() {
+      const m = document.getElementById("logout-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeLogoutModal() {
+      const m = document.getElementById("logout-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    function confirmLogout() {
+      JanrolStore.logoutUser();
+      location.href = "login.html";
+    }
+
+    function switchAccTab(tab) {
+      location.hash = tab;
+      document.querySelectorAll(".acc-nav-btn").forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? "acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FF6B00] text-white transition"
+          : "acc-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-orange-50 transition";
+      });
+      renderAccTab(tab);
+    }
+
+    function renderAccTab(tab) {
+      const panel = document.getElementById("acc-main-panel");
+      if (tab === "dashboard") {
+        panel.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74] p-6 flex items-center justify-between border border-orange-100">
+            <div><h1 class="text-2xl font-extrabold text-slate-900">Dashboard</h1><p class="text-xs text-slate-600 mt-0.5">Welcome back, Roshan! Here's your shopping summary.</p></div>
+            <img src="Image/sidebar-bags-orange.jpg" class="h-20 rounded-xl hidden sm:block shadow-xs" />
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-2xs flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-bag-shopping"></i></span><div><p class="text-xs text-slate-500">Total Orders</p><p class="text-xl font-extrabold text-slate-900">12</p></div></div>
+            <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-2xs flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-clock"></i></span><div><p class="text-xs text-slate-500">Pending</p><p class="text-xl font-extrabold text-slate-900">2</p></div></div>
+            <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-2xs flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center"><i class="fa-solid fa-heart"></i></span><div><p class="text-xs text-slate-500">Wishlist Items</p><p class="text-xl font-extrabold text-slate-900">${JanrolStore.getWishlist().length}</p></div></div>
+            <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-2xs flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-wallet"></i></span><div><p class="text-xs text-slate-500">Total Spent</p><p class="text-lg font-extrabold text-slate-900">Rs. 25,430</p></div></div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-100 p-5">
+            <div class="flex justify-between items-center mb-3"><h3 class="text-sm font-bold text-slate-900">Spending Overview (Jun – Nov)</h3><span class="text-xs text-[#FF6B00] font-semibold">Rs. 25,430 Total</span></div>
+            <svg viewBox="0 0 600 150" class="w-full h-36">
+              <defs><linearGradient id="custGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF6B00" stop-opacity="0.3"/><stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/></linearGradient></defs>
+              <path d="M 30 110 L 140 90 L 250 65 L 360 95 L 470 40 L 570 60 L 570 135 L 30 135 Z" fill="url(#custGrad)"/>
+              <path d="M 30 110 L 140 90 L 250 65 L 360 95 L 470 40 L 570 60" fill="none" stroke="#FF6B00" stroke-width="3" stroke-linecap="round"/>
+              <g fill="#FF6B00"><circle cx="30" cy="110" r="4"/><circle cx="140" cy="90" r="4"/><circle cx="250" cy="65" r="4"/><circle cx="360" cy="95" r="4"/><circle cx="470" cy="40" r="4"/><circle cx="570" cy="60" r="4"/></g>
+              <g fill="#64748B" font-size="11" text-anchor="middle"><text x="30" y="148">Jun</text><text x="140" y="148">Jul</text><text x="250" y="148">Aug</text><text x="360" y="148">Sep</text><text x="470" y="148">Oct</text><text x="570" y="148">Nov</text></g>
+            </svg>
+          </div>`;
+      } else if (tab === "orders") {
+        const filtered = orderFilter === "All" ? ordersState : ordersState.filter(o => o.status === orderFilter);
+        const tabs = ["All", "Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
+        const badgeCls = {
+          Delivered: "bg-amber-50 text-amber-700 border-amber-200",
+          Shipped: "bg-sky-50 text-sky-700 border-sky-200",
+          Processing: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          Cancelled: "bg-slate-100 text-slate-600 border-slate-200",
+          Pending: "bg-orange-50 text-orange-700 border-orange-200"
+        };
+        panel.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><h1 class="text-2xl font-extrabold text-slate-900">My Orders</h1><p class="text-xs text-slate-500">Track and manage your orders easily</p></div>
+            <div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i><input oninput="filterOrderSearch(this.value)" placeholder="Search orders..." class="bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-[#FF6B00]"></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${tabs.map(t => `<button onclick="orderFilter='${t}'; renderAccTab('orders');" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${orderFilter === t ? "bg-[#FF6B00] text-white border-[#FF6B00]" : "bg-white text-slate-600 border-slate-200 hover:border-[#FF6B00]"}">${t === "All" ? "All Orders (" + ordersState.length + ")" : t + " (" + ordersState.filter(o => o.status === t).length + ")"}</button>`).join("")}
+          </div>
+          <div class="space-y-3" id="orders-cards-wrap">
+            ${filtered.map(o => `
+              <div class="bg-white rounded-xl border border-slate-100 p-4 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                  <div class="flex items-center gap-3"><span class="font-bold text-slate-900">Order ${o.id}</span><span class="text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${o.date}</span></div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeCls[o.status] || ""}">${o.status}</span>
+                    <button onclick="JanrolStore.openTrackOrderModal()" class="border border-orange-300 text-[#FF6B00] hover:bg-orange-50 px-3 py-1 rounded-lg font-semibold">View Details →</button>
+                  </div>
+                </div>
+                <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <img src="${o.image}" class="w-16 h-16 rounded-lg bg-slate-50 object-contain p-1 border border-slate-100">
+                    <div>
+                      <p class="text-sm font-bold text-slate-900">${o.product}</p>
+                      <p class="text-xs text-slate-500">${o.meta}</p>
+                      <p class="text-sm font-extrabold text-slate-900 mt-0.5">Rs. ${o.amount.toLocaleString("en-IN")}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <div><p class="text-[11px] text-slate-400">Total Amount</p><p class="text-sm font-extrabold text-slate-900">Rs. ${o.amount.toLocaleString("en-IN")}</p></div>
+                    ${o.status === "Delivered" ? `
+                      <button onclick="JanrolStore.addToCart('tech-earbuds-white'); location.href='cart.html';" class="bg-[#FF6B00] text-white text-xs font-bold px-4 py-2 rounded-lg">Buy Again</button>
+                      <button onclick="switchAccTab('reviews')" class="border border-orange-300 text-[#FF6B00] text-xs font-bold px-4 py-2 rounded-lg">Write a Review</button>
+                    ` : o.status === "Cancelled" ? `
+                      <span class="bg-slate-200 text-slate-600 text-xs font-bold px-5 py-2 rounded-lg">Order Cancelled</span>
+                    ` : `
+                      <button onclick="JanrolStore.openTrackOrderModal()" class="bg-[#FF6B00] text-white text-xs font-bold px-4 py-2 rounded-lg">Track Order</button>
+                      <button onclick="cancelCustomerOrder('${o.id}')" class="border border-orange-300 text-[#FF6B00] text-xs font-bold px-4 py-2 rounded-lg">Cancel Order</button>
+                    `}
+                  </div>
+                </div>
+              </div>`).join("")}
+          </div>`;
+      } else if (tab === "wishlist") {
+        const list = JanrolStore.getWishlist();
+        panel.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74] p-6 flex items-center justify-between border border-orange-100">
+            <div class="flex items-center gap-4">
+              <span class="w-14 h-14 rounded-2xl bg-white/80 text-[#FF6B00] flex items-center justify-center text-3xl shadow-xs"><i class="fa-solid fa-heart"></i></span>
+              <div><h1 class="text-2xl font-extrabold text-slate-900">My Wishlist</h1><p class="text-xs text-slate-600">Your favorite products, saved for later</p></div>
+            </div>
+            <img src="Image/promo-gift-white.jpg" class="h-20 rounded-xl hidden sm:block shadow-xs" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.length ? list.map(item => `
+              <div class="bg-white rounded-xl border border-slate-100 p-4 flex gap-4 relative shadow-2xs">
+                <button onclick="JanrolStore.toggleWishlist('${item.id}'); renderAccTab('wishlist');" class="absolute top-3 right-3 text-red-500 hover:scale-110 transition"><i class="fa-solid fa-heart"></i></button>
+                <a href="product.html?id=${item.id}" class="w-24 h-24 rounded-lg bg-[#F8F9FA] p-2 shrink-0 flex items-center justify-center"><img src="${item.image}" class="w-full h-full object-contain"></a>
+                <div class="flex-1 flex flex-col justify-between">
+                  <div>
+                    <a href="product.html?id=${item.id}" class="text-sm font-bold text-slate-900 hover:text-[#FF6B00] pr-5 block">${item.name}</a>
+                    <div class="text-amber-400 text-xs mt-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> <span class="text-slate-500">(${item.rating || 4.5})</span></div>
+                    <div class="mt-1"><span class="text-sm font-extrabold text-[#FF6B00]">Rs. ${item.price.toLocaleString("en-IN")}</span> <span class="text-xs text-slate-400 line-through">Rs. ${(item.oldPrice || item.price + 1000).toLocaleString("en-IN")}</span></div>
+                  </div>
+                  <div class="flex gap-2 mt-2">
+                    <button onclick="JanrolStore.toggleWishlist('${item.id}'); renderAccTab('wishlist');" class="border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1"><i class="fa-regular fa-trash-can"></i> Remove</button>
+                    <button onclick="JanrolStore.addToCart('${item.id}')" class="flex-1 bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center justify-center gap-1.5"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                  </div>
+                </div>
+              </div>`).join("") : `<div class="col-span-2 bg-white p-8 rounded-xl text-center text-sm text-slate-500">Your wishlist is empty. <a href="index.html" class="text-[#FF6B00] font-bold">Explore products →</a></div>`}
+          </div>`;
+      } else if (tab === "reviews") {
+        const revs = [
+          { title: "Wireless Earbuds Bluetooth 5.3", img: "Image/prod-earbuds-white.jpg", rating: "4.0", head: "Very Good Product!", body: "Sound quality is excellent and battery life is great. Highly recommended!", date: "12 Nov 2026", helpful: 12 },
+          { title: "Laptop Backpack 15.6 Inch", img: "Image/prod-black-backpack.jpg", rating: "5.0", head: "Nice Bag", body: "Very spacious and stylish backpack. Perfect for students.", date: "10 Nov 2026", helpful: 8 },
+          { title: "Smart Watch Fitness Tracker", img: "Image/prod-black-watch.jpg", rating: "4.0", head: "Good Product", body: "Works well and has many features. Value for money!", date: "08 Nov 2026", helpful: 15 }
+        ];
+        panel.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74] p-6 border border-orange-100">
+            <h1 class="text-2xl font-extrabold text-slate-900">My Reviews</h1>
+            <p class="text-xs text-slate-600">Your opinions help other shoppers</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="bg-[#FF6B00] text-white text-xs font-bold px-4 py-2 rounded-lg">All Reviews (3)</button>
+            <button class="bg-white border border-slate-200 text-slate-600 text-xs font-semibold px-4 py-2 rounded-lg">Product Reviews (3)</button>
+            <button class="bg-white border border-slate-200 text-slate-600 text-xs font-semibold px-4 py-2 rounded-lg">Shop Reviews (0)</button>
+          </div>
+          <div class="space-y-3">
+            ${revs.map(r => `
+              <div class="bg-white rounded-xl border border-slate-100 p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div class="md:col-span-4 flex items-center gap-3">
+                  <img src="${r.img}" class="w-16 h-16 rounded-lg bg-slate-50 object-contain p-1">
+                  <div><p class="text-xs font-bold text-slate-900">${r.title}</p><p class="text-xs text-amber-500 mt-1">★★★★★ <span class="text-slate-500">(${r.rating})</span></p></div>
+                </div>
+                <div class="md:col-span-5">
+                  <p class="text-xs font-bold text-slate-900">${r.head}</p>
+                  <p class="text-xs text-slate-600 mt-0.5">${r.body}</p>
+                </div>
+                <div class="md:col-span-3 flex flex-col items-end gap-2 text-xs text-slate-500">
+                  <span><i class="fa-regular fa-calendar mr-1"></i>${r.date}</span>
+                  <button onclick="this.classList.toggle('text-[#FF6B00]'); JanrolStore.showToast('Marked review as helpful!');" class="border border-slate-200 px-3 py-1 rounded-lg hover:border-[#FF6B00]"><i class="fa-regular fa-thumbs-up mr-1"></i>Helpful (${r.helpful})</button>
+                </div>
+              </div>`).join("")}
+          </div>`;
+      } else if (tab === "addresses") {
+        panel.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74] p-6 flex items-center justify-between border border-orange-100">
+            <div><h1 class="text-2xl font-extrabold text-slate-900">My Addresses</h1><p class="text-xs text-slate-600">Manage your delivery addresses</p></div>
+            <img src="Image/house-1.jpg" class="h-20 rounded-xl hidden sm:block shadow-xs" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${addresses.map(a => `
+              <div onclick="setDefaultAddress(${a.id})" class="bg-white rounded-xl p-4 border-2 cursor-pointer transition ${a.isDefault ? "border-[#FF6B00]" : "border-slate-100"} relative">
+                ${a.isDefault ? `<span class="absolute top-0 right-3 bg-[#FF6B00] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-b-md">Default</span>` : ""}
+                <div class="flex gap-3 items-center mb-3">
+                  <img src="${a.img}" class="w-16 h-14 rounded-lg object-cover border border-slate-100">
+                  <div class="text-xs">
+                    <p class="font-bold text-slate-900">${a.name}</p>
+                    <p class="text-slate-500 mt-0.5"><i class="fa-solid fa-phone mr-1"></i>${a.phone}</p>
+                    <p class="text-slate-500 whitespace-pre-line"><i class="fa-solid fa-location-dot mr-1"></i>${a.addr}</p>
+                  </div>
+                </div>
+                <div class="flex justify-between pt-2 border-t border-slate-100 text-xs font-semibold">
+                  <span class="text-[#FF6B00]"><i class="fa-solid fa-pen mr-1"></i>Edit</span>
+                  <button type="button" onclick="event.stopPropagation(); deleteAddress(${a.id});" class="text-red-500"><i class="fa-regular fa-trash-can mr-1"></i>Delete</button>
+                </div>
+              </div>`).join("")}
+            <div class="bg-[#FFF9F4] rounded-xl border-2 border-dashed border-orange-200 p-4 flex flex-col items-center justify-center text-center gap-2">
+              <i class="fa-solid fa-location-dot text-3xl text-[#FF6B00]"></i>
+              <button onclick="document.getElementById('new-addr-name').focus()" class="bg-[#FF6B00] text-white text-xs font-bold px-4 py-2 rounded-lg">Add New Address</button>
+            </div>
+          </div>
+          <form onsubmit="addNewAddress(event)" class="bg-white rounded-xl border border-slate-100 p-5 space-y-4">
+            <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-location-dot text-[#FF6B00] mr-1.5"></i>Add New Address</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div><label class="font-bold block mb-1">Full Name</label><input id="new-addr-name" required placeholder="Enter your full name" class="w-full border border-slate-200 rounded-lg px-3 py-2"></div>
+              <div><label class="font-bold block mb-1">Address</label><input id="new-addr-street" required placeholder="Enter your address" class="w-full border border-slate-200 rounded-lg px-3 py-2"></div>
+              <div><label class="font-bold block mb-1">Province</label><select id="new-addr-prov" class="w-full border border-slate-200 rounded-lg px-3 py-2"><option>Madhesh Province</option><option>Bagmati Province</option><option>Gandaki Province</option><option>Koshi Province</option></select></div>
+              <div><label class="font-bold block mb-1">Phone Number</label><input id="new-addr-phone" required placeholder="+977-98XXXXXXXX" class="w-full border border-slate-200 rounded-lg px-3 py-2"></div>
+              <div><label class="font-bold block mb-1">City / District</label><select id="new-addr-city" class="w-full border border-slate-200 rounded-lg px-3 py-2"><option>Kathmandu</option><option>Janakpur / Dhanusha</option><option>Lalitpur</option><option>Pokhara</option></select></div>
+              <div><label class="font-bold block mb-1">Postal Code (Optional)</label><input placeholder="Enter postal code" class="w-full border border-slate-200 rounded-lg px-3 py-2"></div>
+            </div>
+            <div class="flex justify-end"><button type="submit" class="bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold px-5 py-2.5 rounded-lg">+ Save Address</button></div>
+          </form>`;
+      } else if (tab === "payments") {
+        panel.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74] p-6 border border-orange-100">
+            <h1 class="text-2xl font-extrabold text-slate-900">Payment Methods</h1>
+            <p class="text-xs text-slate-600">Manage your payment options securely</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-100 p-5 space-y-4">
+            <div class="flex justify-between items-center"><h3 class="text-sm font-bold">Saved Payment Methods</h3><button onclick="JanrolStore.showToast('Select a method below to add')" class="text-xs font-bold text-[#FF6B00]">+ Add New Method</button></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${paymentMethods.map(m => `
+                <div onclick="setDefaultPayment(${m.id})" class="rounded-xl p-4 border-2 cursor-pointer flex items-center justify-between ${m.isDefault ? "border-[#FF6B00] bg-orange-50/30" : "border-slate-100"}">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center ${m.badgeColor}">${m.badge}</span>
+                    <div><p class="text-xs font-bold">${m.label}</p><p class="text-[11px] text-slate-500">${m.detail}</p></div>
+                  </div>
+                  <div class="text-right">
+                    ${m.isDefault ? `<span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded block mb-1">Default</span>` : ""}
+                    <button type="button" onclick="event.stopPropagation(); deletePayment(${m.id})" class="text-slate-400 hover:text-red-500 text-xs"><i class="fa-regular fa-trash-can"></i></button>
+                  </div>
+                </div>`).join("")}
+            </div>
+            <h3 class="text-sm font-bold pt-2">+ Add New Payment Method</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-xs font-bold">
+              <button onclick="addPayMethod('Credit / Debit Card', '**** 8899', 'CARD')" class="border border-slate-200 hover:border-[#FF6B00] rounded-xl p-4"><i class="fa-solid fa-credit-card text-blue-600 text-2xl block mb-2"></i>Credit / Debit Card</button>
+              <button onclick="addPayMethod('eSewa', '9801******', 'e')" class="border border-slate-200 hover:border-[#FF6B00] rounded-xl p-4"><span class="w-8 h-8 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-lg font-black mb-2">e</span><br>eSewa</button>
+              <button onclick="addPayMethod('Khalti', '9812******', 'K')" class="border border-slate-200 hover:border-[#FF6B00] rounded-xl p-4"><span class="w-8 h-8 rounded-lg bg-purple-700 text-white inline-flex items-center justify-center text-base font-black mb-2">K</span><br>Khalti</button>
+              <button onclick="addPayMethod('IME Pay', '9845******', 'IME')" class="border border-slate-200 hover:border-[#FF6B00] rounded-xl p-4"><span class="px-2 py-1 rounded bg-red-600 text-white inline-block text-xs font-black mb-2">IME</span><br>IME Pay</button>
+              <button onclick="addPayMethod('Cash on Delivery', 'Pay at Door', 'COD')" class="border border-slate-200 hover:border-[#FF6B00] rounded-xl p-4"><i class="fa-solid fa-money-bill-wave text-emerald-600 text-2xl block mb-2"></i>Cash on Delivery</button>
+            </div>
+          </div>`;
+      } else if (tab === "settings") {
+        panel.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74] p-6 border border-orange-100">
+            <h1 class="text-2xl font-extrabold text-slate-900">Account Settings</h1>
+            <p class="text-xs text-slate-600">Manage your account preferences and settings</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <form onsubmit="event.preventDefault(); JanrolStore.showToast('Profile settings saved!');" class="bg-white rounded-xl border border-slate-100 p-5 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-user text-[#FF6B00] mr-1.5"></i>Profile Information</h3>
+              <div class="flex items-center gap-4">
+                <img src="Image/avatar-roshan.jpg" class="w-20 h-20 rounded-full object-cover border border-slate-200">
+                <div class="flex-1 space-y-2 text-xs">
+                  <input value="Roshan Sardar" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-semibold">
+                  <input value="roshan@gmail.com" class="w-full border border-slate-200 rounded-lg px-3 py-2">
+                  <input value="+977-9812345678" class="w-full border border-slate-200 rounded-lg px-3 py-2">
+                </div>
+              </div>
+              <button type="submit" class="w-full bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold py-2.5 rounded-lg">Save Changes</button>
+            </form>
+            <div class="bg-white rounded-xl border border-slate-100 p-5 space-y-3.5 text-xs">
+              <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-sliders text-slate-700 mr-1.5"></i>Account Preferences</h3>
+              <label class="flex items-center justify-between"><span><strong>Email Notifications</strong><br><span class="text-slate-400">Receive updates about your orders</span></span><input type="checkbox" checked class="w-4 h-4 accent-[#FF6B00]"></label>
+              <label class="flex items-center justify-between"><span><strong>SMS Notifications</strong><br><span class="text-slate-400">Get important updates via SMS</span></span><input type="checkbox" checked class="w-4 h-4 accent-[#FF6B00]"></label>
+              <label class="flex items-center justify-between"><span><strong>Marketing Offers</strong><br><span class="text-slate-400">Exclusive deals &amp; flash sales</span></span><input type="checkbox" class="w-4 h-4 accent-[#FF6B00]"></label>
+            </div>
+          </div>`;
+      } else {
+        panel.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74] p-6 flex items-center justify-between border border-orange-100">
+            <div><h1 class="text-2xl font-extrabold text-slate-900">Help &amp; Support</h1><p class="text-xs text-slate-600">We're here to help you anytime, anywhere!</p></div>
+            <img src="Image/hero-support-woman.jpg" class="h-24 rounded-xl hidden sm:block" />
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
+            <button onclick="JanrolStore.openTrackOrderModal()" class="bg-[#FFF9F4] border border-orange-100 rounded-xl p-4"><i class="fa-solid fa-box text-2xl text-[#FF6B00] mb-2"></i><p class="text-xs font-bold">Track Your Order</p><span class="mt-2 inline-block border border-orange-300 text-[#FF6B00] text-[11px] font-bold px-3 py-1 rounded-lg">Track Now</span></button>
+            <a href="help.html#returns" class="bg-[#FFF9F4] border border-orange-100 rounded-xl p-4"><i class="fa-solid fa-rotate-left text-2xl text-[#FF6B00] mb-2"></i><p class="text-xs font-bold">Returns &amp; Refunds</p><span class="mt-2 inline-block border border-orange-300 text-[#FF6B00] text-[11px] font-bold px-3 py-1 rounded-lg">Learn More</span></a>
+            <a href="contact.html" class="bg-[#FFF9F4] border border-orange-100 rounded-xl p-4"><i class="fa-solid fa-headset text-2xl text-[#FF6B00] mb-2"></i><p class="text-xs font-bold">Contact Support</p><span class="mt-2 inline-block border border-orange-300 text-[#FF6B00] text-[11px] font-bold px-3 py-1 rounded-lg">Contact Us</span></a>
+            <button onclick="JanrolStore.showToast('Live chat agent connected!')" class="bg-[#FFF9F4] border border-orange-100 rounded-xl p-4"><i class="fa-solid fa-comments text-2xl text-blue-600 mb-2"></i><p class="text-xs font-bold">Live Chat</p><span class="mt-2 inline-block bg-[#FF6B00] text-white text-[11px] font-bold px-3 py-1 rounded-lg">Start Chat</span></button>
+          </div>`;
+      }
+    }
+
+    function cancelCustomerOrder(id) {
+      ordersState = ordersState.map(o => o.id === id ? { ...o, status: "Cancelled" } : o);
+      JanrolStore.showToast(`Order ${id} cancelled.`);
+      renderAccTab("orders");
+    }
+    function filterOrderSearch(q) {
+      const term = q.toLowerCase();
+      document.querySelectorAll("#orders-cards-wrap > div").forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(term) ? "" : "none";
+      });
+    }
+    function setDefaultAddress(id) {
+      addresses = addresses.map(a => ({ ...a, isDefault: a.id === id }));
+      renderAccTab("addresses");
+    }
+    function deleteAddress(id) {
+      addresses = addresses.filter(a => a.id !== id);
+      renderAccTab("addresses");
+    }
+    function addNewAddress(e) {
+      e.preventDefault();
+      addresses.push({
+        id: Date.now(),
+        name: document.getElementById("new-addr-name").value,
+        phone: document.getElementById("new-addr-phone").value,
+        addr: `${document.getElementById("new-addr-street").value}, ${document.getElementById("new-addr-city").value}\n${document.getElementById("new-addr-prov").value}`,
+        img: "Image/house-2.jpg",
+        isDefault: false
+      });
+      JanrolStore.showToast("New address saved!");
+      renderAccTab("addresses");
+    }
+    function setDefaultPayment(id) {
+      paymentMethods = paymentMethods.map(m => ({ ...m, isDefault: m.id === id }));
+      renderAccTab("payments");
+    }
+    function deletePayment(id) {
+      paymentMethods = paymentMethods.filter(m => m.id !== id);
+      renderAccTab("payments");
+    }
+    function addPayMethod(label, detail, badge) {
+      paymentMethods.push({ id: Date.now(), label, detail, badge, badgeColor: "text-[#FF6B00] font-bold", isDefault: false });
+      JanrolStore.showToast(`${label} added to your account!`);
+      renderAccTab("payments");
+    }
+
+    const initialHash = (location.hash || "#orders").replace("#", "");
+    switchAccTab(["dashboard","orders","wishlist","reviews","addresses","payments","settings","help"].includes(initialHash) ? initialHash : "orders");
+  </script>
+</body>
+</html>

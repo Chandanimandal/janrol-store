@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Sale Up to 70% OFF — Janrol Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#F4F5F7] text-slate-800 antialiased">
+  <div id="store-header-mount"></div>
+
+  <main class="max-w-[1240px] mx-auto px-4 pb-8">
+    <section class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-4 mt-3 lg:mt-0 items-start">
+
+      <!-- Left Sidebar: Sale Categories + Filter By Price + Discount -->
+      <aside class="bg-white rounded-b-lg border border-t-0 border-slate-100 shadow-2xs p-3 space-y-4">
+        <div>
+          <p class="text-xs font-bold text-[#FF6B00] bg-orange-50 px-2.5 py-1.5 rounded-md flex items-center justify-between mb-1">
+            <span><i class="fa-solid fa-percent mr-1.5"></i>Sale Categories</span>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </p>
+          <ul class="text-xs font-medium text-slate-700 space-y-1">
+            <li><button onclick="filterByCategory('all')" class="w-full text-left px-2 py-1.5 rounded hover:bg-orange-50 hover:text-[#FF6B00] flex justify-between"><span>All Sale Items</span><i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></button></li>
+            <li><button onclick="filterByCategory('Men')" class="w-full text-left px-2 py-1.5 rounded hover:bg-orange-50 hover:text-[#FF6B00] flex justify-between"><span>Men's Fashion</span><i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></button></li>
+            <li><button onclick="filterByCategory('Women')" class="w-full text-left px-2 py-1.5 rounded hover:bg-orange-50 hover:text-[#FF6B00] flex justify-between"><span>Women's Fashion</span><i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></button></li>
+            <li><button onclick="filterByCategory('Accessories')" class="w-full text-left px-2 py-1.5 rounded hover:bg-orange-50 hover:text-[#FF6B00] flex justify-between"><span>Accessories</span><i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></button></li>
+            <li><button onclick="filterByCategory('Footwear')" class="w-full text-left px-2 py-1.5 rounded hover:bg-orange-50 hover:text-[#FF6B00] flex justify-between"><span>Shoes</span><i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></button></li>
+          </ul>
+        </div>
+
+        <hr class="border-slate-100">
+
+        <div>
+          <h3 class="text-xs font-bold text-slate-900 mb-2">Filter By Price</h3>
+          <div class="space-y-1.5 text-xs text-slate-600">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceFilter" value="all" checked onchange="applySaleFilters()" class="accent-[#FF6B00]"> All Prices</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceFilter" value="0-500" onchange="applySaleFilters()" class="accent-[#FF6B00]"> Under Rs. 500</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceFilter" value="500-1000" onchange="applySaleFilters()" class="accent-[#FF6B00]"> Rs. 500 - Rs. 1,000</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceFilter" value="1000-2000" onchange="applySaleFilters()" class="accent-[#FF6B00]"> Rs. 1,000 - Rs. 2,000</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceFilter" value="2000-5000" onchange="applySaleFilters()" class="accent-[#FF6B00]"> Rs. 2,000 - Rs. 5,000</label>
+          </div>
+        </div>
+
+        <hr class="border-slate-100">
+
+        <div>
+          <h3 class="text-xs font-bold text-slate-900 mb-2">Discount</h3>
+          <div class="space-y-1.5 text-xs text-slate-600">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="discFilter" value="all" checked onchange="applySaleFilters()" class="accent-[#FF6B00]"> All Discounts</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="discFilter" value="40-50" onchange="applySaleFilters()" class="accent-[#FF6B00]"> 40% - 50%</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="discFilter" value="50-65" onchange="applySaleFilters()" class="accent-[#FF6B00]"> 50% - 65%</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="discFilter" value="65-100" onchange="applySaleFilters()" class="accent-[#FF6B00]"> 65% &amp; Above</label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Sale Area -->
+      <div class="lg:pt-2.5 space-y-4">
+        <!-- BIG SALE Hero Banner -->
+        <div class="rounded-xl overflow-hidden hero-sale-wave text-white p-6 flex flex-col md:flex-row items-center justify-between gap-4 relative">
+          <div class="z-10 text-center md:text-left">
+            <p class="text-5xl sm:text-6xl font-black tracking-tight text-[#FACC15] leading-none drop-shadow-sm">BIG<br>SALE</p>
+            <p class="text-sm font-bold uppercase tracking-widest mt-1">Up To</p>
+            <p class="text-3xl sm:text-4xl font-black text-white">70% OFF</p>
+          </div>
+
+          <img src="Image/hero-sale-woman.jpg" alt="Big Sale" class="h-52 sm:h-60 w-auto object-contain rounded-lg z-10" />
+
+          <!-- Countdown Box -->
+          <div class="bg-white text-slate-900 rounded-xl p-4 shadow-xl text-center z-10 shrink-0">
+            <p class="text-xs font-bold text-slate-700 mb-2">Sale Ends In</p>
+            <div class="flex items-center gap-1.5">
+              <div class="bg-[#DC2626] text-white rounded-md px-2.5 py-1.5 min-w-[44px]"><span id="cd-days" class="text-base font-extrabold block leading-none">03</span><span class="text-[9px] opacity-90">Days</span></div>
+              <div class="bg-[#DC2626] text-white rounded-md px-2.5 py-1.5 min-w-[44px]"><span id="cd-hours" class="text-base font-extrabold block leading-none">12</span><span class="text-[9px] opacity-90">Hours</span></div>
+              <div class="bg-[#DC2626] text-white rounded-md px-2.5 py-1.5 min-w-[44px]"><span id="cd-mins" class="text-base font-extrabold block leading-none">45</span><span class="text-[9px] opacity-90">Min</span></div>
+              <div class="bg-[#DC2626] text-white rounded-md px-2.5 py-1.5 min-w-[44px]"><span id="cd-secs" class="text-base font-extrabold block leading-none">30</span><span class="text-[9px] opacity-90">Sec</span></div>
+            </div>
+            <a href="#top-sale" class="mt-3 block bg-[#FF6B00] hover:bg-[#EA580C] text-white text-xs font-bold py-2 rounded-full transition">Don't Miss Out!</a>
+          </div>
+        </div>
+
+        <!-- Trust Strip -->
+        <div class="bg-white rounded-xl border border-slate-100 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+          <div class="flex items-center justify-center gap-2.5 py-3 px-3"><i class="fa-solid fa-tag text-[#FF6B00] text-lg"></i><div><p class="text-xs font-bold">Mega Discounts</p><p class="text-[11px] text-slate-500">Up to 70% Off</p></div></div>
+          <div class="flex items-center justify-center gap-2.5 py-3 px-3"><i class="fa-solid fa-truck-fast text-[#FF6B00] text-lg"></i><div><p class="text-xs font-bold">Free Delivery</p><p class="text-[11px] text-slate-500">On All Orders</p></div></div>
+          <div class="flex items-center justify-center gap-2.5 py-3 px-3"><i class="fa-solid fa-shield-halved text-[#FF6B00] text-lg"></i><div><p class="text-xs font-bold">Secure Payment</p><p class="text-[11px] text-slate-500">100% Secure</p></div></div>
+          <div class="flex items-center justify-center gap-2.5 py-3 px-3"><i class="fa-solid fa-headset text-[#FF6B00] text-lg"></i><div><p class="text-xs font-bold">24/7 Support</p><p class="text-[11px] text-slate-500">Always Here</p></div></div>
+        </div>
+
+        <!-- Top Sale Products -->
+        <div id="top-sale">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2"><span class="w-1 h-5 bg-[#FF6B00] rounded-full"></span>Top Sale Products</h2>
+            <span id="sale-count-label" class="text-xs text-slate-500">Showing 12 items</span>
+          </div>
+          <div id="sale-top-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        </div>
+
+        <!-- Men's & Women's Sale Banners -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <a href="men.html" class="rounded-xl overflow-hidden bg-gradient-to-r from-[#FACC15] to-[#FF7B00] h-40 flex items-center justify-between px-6 text-slate-900">
+            <div><h3 class="text-xl font-extrabold leading-tight">Men's Sale<br>Up to 70% OFF</h3><span class="mt-3 inline-block bg-[#0F1B2B] text-white text-xs font-semibold px-4 py-1.5 rounded-full">Shop Now →</span></div>
+            <img src="Image/banner-home-men.jpg" alt="Men's Sale" class="h-full w-auto object-cover" />
+          </a>
+          <a href="women.html" class="rounded-xl overflow-hidden bg-gradient-to-r from-[#F472B6] to-[#EC4899] h-40 flex items-center justify-between px-6 text-white">
+            <div><h3 class="text-xl font-extrabold leading-tight">Women's Sale<br>Up to 70% OFF</h3><span class="mt-3 inline-block bg-[#0F1B2B] text-white text-xs font-semibold px-4 py-1.5 rounded-full">Shop Now →</span></div>
+            <img src="Image/banner-home-women.jpg" alt="Women's Sale" class="h-full w-auto object-cover" />
+          </a>
+        </div>
+
+        <!-- More Sale Products -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2"><span class="w-1 h-5 bg-[#FF6B00] rounded-full"></span>More Sale Products</h2>
+          </div>
+          <div id="sale-more-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#EC4899] text-white px-5 py-3 flex items-center justify-between h-24">
+            <img src="Image/promo-megaphone.jpg" alt="Flash Sale" class="h-20 w-20 object-contain" />
+            <div><p class="text-sm font-extrabold">Flash Sale</p><p class="text-base font-black">Up to 70% OFF</p></div>
+          </div>
+          <div class="rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#F97316] text-white px-5 py-3 flex items-center justify-between h-24">
+            <img src="Image/promo-gift-white.jpg" alt="Best Deals" class="h-20 w-20 object-cover rounded-lg" />
+            <div><p class="text-base font-extrabold">Best Deals</p><p class="text-xs">You'll Love</p></div>
+          </div>
+          <div class="rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2563EB] text-white px-5 py-3 flex items-center justify-between h-24">
+            <img src="Image/promo-delivery-truck.jpg" alt="Free Delivery" class="h-20 w-24 object-cover rounded-lg" />
+            <div><p class="text-base font-extrabold">Free Delivery</p><p class="text-[11px]">On Orders Above Rs. 2000</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="store-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    JanrolLayout.renderHeader("sale", "Search sale deals...");
+    JanrolLayout.renderFooter();
+
+    let activeCat = "all";
+    function filterByCategory(cat) {
+      activeCat = cat;
+      applySaleFilters();
+    }
+
+    function applySaleFilters() {
+      const priceVal = document.querySelector("input[name='priceFilter']:checked")?.value || "all";
+      const discVal = document.querySelector("input[name='discFilter']:checked")?.value || "all";
+
+      const filterFn = (p) => {
+        if (priceVal !== "all") {
+          const [min, max] = priceVal.split("-").map(Number);
+          if (p.price < min || p.price > max) return false;
+        }
+        if (discVal !== "all") {
+          const [dmin, dmax] = discVal.split("-").map(Number);
+          if (p.discount < dmin || p.discount > dmax) return false;
+        }
+        if (activeCat !== "all") {
+          const n = p.name.toLowerCase();
+          if (activeCat === "Footwear" && !n.includes("shoe") && !n.includes("sneaker")) return false;
+          if (activeCat === "Accessories" && !n.includes("cap") && !n.includes("sunglass")) return false;
+          if (activeCat === "Women" && !n.includes("dress")) return false;
+        }
+        return true;
+      };
+
+      const topList = JANROL_DATA.saleTop.filter(filterFn);
+      const moreList = JANROL_DATA.saleMore.filter(filterFn);
+      document.getElementById("sale-top-grid").innerHTML = topList.length
+        ? topList.map(p => JanrolStore.renderProductCard(p, { showAddBtn: true, topBadge: true })).join("")
+        : `<div class="col-span-full bg-white p-6 rounded-xl text-center text-sm text-slate-500">No sale items match these filters.</div>`;
+      document.getElementById("sale-more-grid").innerHTML = moreList.length
+        ? moreList.map(p => JanrolStore.renderProductCard(p, { showAddBtn: true, topBadge: true })).join("")
+        : `<div class="col-span-full bg-white p-6 rounded-xl text-center text-sm text-slate-500">No more items match these filters.</div>`;
+      document.getElementById("sale-count-label").textContent = `Showing ${topList.length + moreList.length} items`;
+    }
+    applySaleFilters();
+
+    // Live Countdown Timer
+    let totalSeconds = (3 * 86400) + (12 * 3600) + (45 * 60) + 30;
+    setInterval(() => {
+      if (totalSeconds > 0) totalSeconds--;
+      const d = Math.floor(totalSeconds / 86400);
+      const h = Math.floor((totalSeconds % 86400) / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }, 1000);
+  </script>
+</body>
+</html>
